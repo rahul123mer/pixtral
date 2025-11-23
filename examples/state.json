@@ -1,0 +1,8 @@
+{
+  "fr": null,
+  "lpr": null,
+  "weapon": null,
+  "_created": "2025-10-27T10:00:00Z",
+  "_version": "1.0",
+  "_description": "Initial state file for polling service - tracks last processed file per detection type"
+}

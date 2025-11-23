@@ -1,0 +1,46 @@
+{
+  "camera_id": "CAM01",
+  "frame_id": "frame_2025_10_27_10_30_15_001",
+  "timestamp": "2025-10-27T10:30:15Z",
+  "detection_type": "face_recognition",
+  "detections": [
+    {
+      "face_id": "PERSON_12345",
+      "confidence": 0.92,
+      "bounding_box": {
+        "x": 245,
+        "y": 180,
+        "width": 85,
+        "height": 110
+      },
+      "frame_path": "/data/frames/CAM01/2025-10-27T10_30_15_001.jpg",
+      "clip_path": "/data/clips/CAM01/2025-10-27T10_30_15_001.mp4",
+      "clip_id": "clip_2025_10_27_10_30_15_001",
+      "recognition_status": "matched",
+      "person_metadata": {
+        "name": "John Doe",
+        "employee_id": "EMP001",
+        "department": "Security"
+      }
+    },
+    {
+      "face_id": "UNKNOWN_PERSON",
+      "confidence": 0.78,
+      "bounding_box": {
+        "x": 450,
+        "y": 200,
+        "width": 75,
+        "height": 95
+      },
+      "frame_path": "/data/frames/CAM01/2025-10-27T10_30_15_001.jpg",
+      "clip_path": "/data/clips/CAM01/2025-10-27T10_30_15_001.mp4",
+      "clip_id": "clip_2025_10_27_10_30_15_001",
+      "recognition_status": "unmatched"
+    }
+  ],
+  "system_metadata": {
+    "processing_version": "v2.1.0",
+    "model_version": "face_recognition_v3.2",
+    "processing_timestamp": "2025-10-27T10:30:16Z"
+  }
+}

@@ -1,0 +1,58 @@
+# Pixtral Surveillance System Requirements
+# Core dependencies for the surveillance system
+
+# Database drivers (PostgreSQL)
+psycopg2-binary==2.9.9
+
+# Configuration and data handling
+PyYAML==6.0.1
+python-dateutil==2.8.2
+
+# HTTP client for API calls
+requests==2.31.0
+
+# Logging and utilities
+python-dotenv==1.0.0
+
+# Optional: Performance and monitoring (uncomment if needed)
+# psutil==5.9.6
+# prometheus-client==0.19.0
+
+# Development and testing dependencies (uncomment for development)
+# pytest==7.4.3
+# pytest-cov==4.1.0
+# black==23.11.0
+# flake8==6.1.0
+# mypy==1.7.1
+
+# Production server dependencies (uncomment for production deployment)
+# gunicorn==21.2.0
+# uvicorn==0.24.0
+
+# VLLM and Pixtral dependencies (for real GPU inference)
+# vllm>=0.5.0
+# torch>=2.0.0
+# transformers>=4.30.0
+# accelerate>=0.20.0
+# sentencepiece>=0.1.99
+
+# For embeddings generation
+sentence-transformers>=2.2.2
+numpy>=1.24.0
+scikit-learn>=1.3.0
+
+# Vector database support for embeddings
+pgvector>=0.2.4
+
+# Web API framework for semantic search
+Flask>=2.3.0
+Flask-CORS>=4.0.0
+
+# Image processing for Pixtral (required for local files)
+Pillow==10.1.0
+opencv-python==4.8.1.78
+
+# Optional: Async support (uncomment if implementing async workers)
+# asyncio==3.4.3
+# aiofiles==23.2.1
+# httpx==0.25.2

@@ -1,0 +1,36 @@
+# Pixtral Surveillance System Environment Configuration
+# Copy this file to .env and update with your actual values
+
+# PostgreSQL Database Configuration
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_USER=aibox_user
+POSTGRES_PASSWORD=your_secure_password_here
+POSTGRES_SURVEILLANCE_DB=surveillance
+
+# Optional: PostgreSQL superuser for database creation (if aibox_user lacks CREATEDB)
+# POSTGRES_SUPERUSER=postgres
+# POSTGRES_SUPERUSER_PASSWORD=superuser_password
+
+# Pixtral API Configuration (when using real API)
+# PIXTRAL_API_KEY=your_pixtral_api_key_here
+# PIXTRAL_API_URL=https://api.mistral.ai/v1/chat/completions
+
+# Logging Configuration
+LOG_LEVEL=INFO
+LOG_FILE=surveillance.log
+
+# Development Settings
+MOCK_PIXTRAL=true
+DEBUG_MODE=false
+
+# Data Paths (override config.yaml if needed)
+# DATA_FR_PATH=/custom/path/to/fr/data
+# DATA_LPR_PATH=/custom/path/to/lpr/data
+# DATA_WEAPON_PATH=/custom/path/to/weapon/data
+
+# Performance Tuning
+# DB_POOL_MIN_CONN=2
+# DB_POOL_MAX_CONN=20
+# POLLING_INTERVAL=10
+# PIXTRAL_BATCH_SIZE=15

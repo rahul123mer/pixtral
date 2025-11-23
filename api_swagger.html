@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixtral Surveillance API - Swagger</title>
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/swagger-ui-dist@5.10.0/swagger-ui.css">
+    <style>
+        body { margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+    <div id="swagger-ui"></div>
+    <script src="https://unpkg.com/swagger-ui-dist@5.10.0/swagger-ui-bundle.js"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5.10.0/swagger-ui-standalone-preset.js"></script>
+    <script>
+        const spec = {
+            "openapi": "3.0.0",
+            "info": {
+                "title": "Pixtral Surveillance - Agent Search API",
+                "description": "Session-based semantic search API for surveillance footage analysis with Pixtral AI",
+                "version": "1.0.0"
+            },
+            "servers": [
+                {
+                    "url": "http://localhost:5002",
+                    "description": "Local development server"
+                },
+                {
+                    "url": "http://192.168.101.72:5002",
+                    "description": "Network server"
+                }
+            ],
+            "paths": {
+                "/health": {
+                    "get": {
+                        "summary": "Health Check",
+                        "description": "Check if the API server is running and services are connected",
+                        "responses": {
+                            "200": {
+                                "description": "Server is healthy",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "type": "object",
+                                            "properties": {
+                                                "status": { "type": "string", "example": "healthy" },
+                                                "optimization": { "type": "string", "example": "direct_method_calls" },
+                                                "performance": { "type": "string", "example": "high_performance_mode" },
+                                                "services": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "database": { "type": "string", "example": "connected" },
+                                                        "semantic_search": { "type": "string", "example": "available" },
+                                                        "session_search": { "type": "string", "example": "available" }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "/agent/search": {
+                    "post": {
+                        "summary": "Session-Based Semantic Search",
+                        "description": "**Session-based search for surveillance footage:**\n\n**Query 1 (New Session):**\n- Searches entire database\n- Stores top results in `session_results` table\n- Returns initial matches\n\n**Query 2+ (Same Session ID):**\n- Client sends COMBINED text (e.g., 'person parking with backpack')\n- Server filters from STORED results in database\n- Returns filtered results with confidence ≥ 50%\n\n**Example Flow:**\n1. Query 1: `{session_id: '123', text: 'person parking'}` → Search DB → Store 5 results\n2. Query 2: `{session_id: '123', text: 'person parking with backpack'}` → Filter stored 5 → Return matches ≥50%",
+                        "requestBody": {
+                            "required": true,
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "required": ["session_id", "inputs"],
+                                        "properties": {
+                                            "session_id": {
+                                                "type": "string",
+                                                "description": "Unique session identifier (same ID = filter stored results)",
+                                                "example": "agent_sam_session_001"
+                                            },
+                                            "inputs": {
+                                                "type": "object",
+                                                "required": ["text"],
+                                                "properties": {
+                                                    "text": {
+                                                        "type": "string",
+                                                        "description": "Search query text. For Query 2+, client should send COMBINED text (Session1 + Session2)",
+                                                        "example": "person parking with backpack"
+                                                    },
+                                                    "image": {
+                                                        "type": "string",
+                                                        "nullable": true,
+                                                        "description": "Optional image URL or base64"
+                                                    },
+                                                    "audio": {
+                                                        "type": "string",
+                                                        "nullable": true,
+                                                        "description": "Optional audio input"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "examples": {
+                                        "query1_initial": {
+                                            "summary": "Query 1: Initial Search",
+                                            "value": {
+                                                "session_id": "agent_sam_001",
+                                                "inputs": {
+                                                    "text": "person parking"
+                                                }
+                                            }
+                                        },
+                                        "query2_filter": {
+                                            "summary": "Query 2: Filter Stored Results",
+                                            "description": "Client sends COMBINED text. Server filters from stored results.",
+                                            "value": {
+                                                "session_id": "agent_sam_001",
+                                                "inputs": {
+                                                    "text": "person parking with backpack"
+                                                }
+                                            }
+                                        },
+                                        "school_scenario": {
+                                            "summary": "School Example - Query 1",
+                                            "value": {
+                                                "session_id": "school_search_123",
+                                                "inputs": {
+                                                    "text": "for school find a boy wearing jacket"
+                                                }
+                                            }
+                                        },
+                                        "school_scenario_query2": {
+                                            "summary": "School Example - Query 2",
+                                            "description": "Client combines: 'for school find a boy wearing jacket' + 'blue jacket'",
+                                            "value": {
+                                                "session_id": "school_search_123",
+                                                "inputs": {
+                                                    "text": "for school find a boy wearing jacket blue jacket"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "responses": {
+                            "200": {
+                                "description": "Successful search response",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "type": "object",
+                                            "properties": {
+                                                "session_id": {
+                                                    "type": "string",
+                                                    "example": "agent_sam_001"
+                                                },
+                                                "query_text": {
+                                                    "type": "string",
+                                                    "example": "person parking with backpack"
+                                                },
+                                                "first_query": {
+                                                    "type": "string",
+                                                    "description": "The initial query for this session",
+                                                    "example": "person parking"
+                                                },
+                                                "current_query": {
+                                                    "type": "string",
+                                                    "description": "The current query (same as query_text)",
+                                                    "example": "person parking with backpack"
+                                                },
+                                                "session_metadata": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "search_type": {
+                                                            "type": "string",
+                                                            "enum": ["initial_database_search", "session_result_filtering"],
+                                                            "example": "session_result_filtering"
+                                                        },
+                                                        "query_count": {
+                                                            "type": "integer",
+                                                            "description": "Number of queries in this session",
+                                                            "example": 2
+                                                        },
+                                                        "total_results": {
+                                                            "type": "integer",
+                                                            "description": "Number of results returned",
+                                                            "example": 5
+                                                        },
+                                                        "client_combined": {
+                                                            "type": "boolean",
+                                                            "description": "Whether client combined the text",
+                                                            "example": true
+                                                        }
+                                                    }
+                                                },
+                                                "video_search_response": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "results": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "frame_url": {
+                                                                        "type": "string",
+                                                                        "description": "Azure Blob URL of the frame",
+                                                                        "example": "https://aiboxstorage.blob.core.windows.net/surveillance/frames/..."
+                                                                    },
+                                                                    "clip_path": {
+                                                                        "type": "string",
+                                                                        "description": "Video clip path if available"
+                                                                    },
+                                                                    "caption": {
+                                                                        "type": "string",
+                                                                        "description": "Pixtral-generated caption",
+                                                                        "example": "Surveillance footage showing a person in a parking lot with a backpack"
+                                                                    },
+                                                                    "confidence_score": {
+                                                                        "type": "number",
+                                                                        "format": "float",
+                                                                        "description": "Similarity score (0.0 to 1.0)",
+                                                                        "example": 0.5464
+                                                                    },
+                                                                    "confidence_percentage": {
+                                                                        "type": "number",
+                                                                        "format": "float",
+                                                                        "description": "Confidence as percentage",
+                                                                        "example": 54.64
+                                                                    },
+                                                                    "filter_query": {
+                                                                        "type": "string",
+                                                                        "description": "The query used for filtering",
+                                                                        "example": "person parking with backpack"
+                                                                    },
+                                                                    "camera_id": {
+                                                                        "type": "string",
+                                                                        "example": "Weapon-3"
+                                                                    },
+                                                                    "frame_id": {
+                                                                        "type": "string",
+                                                                        "description": "Unique frame identifier"
+                                                                    },
+                                                                    "detection_type": {
+                                                                        "type": "string",
+                                                                        "example": "weapon"
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "example": {
+                                            "session_id": "agent_sam_001",
+                                            "query_text": "person parking with backpack",
+                                            "first_query": "person parking",
+                                            "current_query": "person parking with backpack",
+                                            "session_metadata": {
+                                                "search_type": "session_result_filtering",
+                                                "query_count": 2,
+                                                "total_results": 5,
+                                                "client_combined": true
+                                            },
+                                            "video_search_response": {
+                                                "results": [
+                                                    {
+                                                        "frame_url": "https://aiboxstorage.blob.core.windows.net/surveillance/frames/...",
+                                                        "caption": "Surveillance footage showing a person in a parking lot",
+                                                        "confidence_score": 0.5464,
+                                                        "confidence_percentage": 54.64,
+                                                        "filter_query": "person parking with backpack",
+                                                        "camera_id": "Weapon-3",
+                                                        "detection_type": "weapon"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "400": {
+                                "description": "Bad request - missing required fields"
+                            },
+                            "500": {
+                                "description": "Internal server error"
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        window.onload = function() {
+            SwaggerUIBundle({
+                spec: spec,
+                dom_id: '#swagger-ui',
+                deepLinking: true,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                plugins: [
+                    SwaggerUIBundle.plugins.DownloadUrl
+                ],
+                layout: "StandaloneLayout"
+            });
+        };
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,97 @@
+{
+  "event_id": "2e8190cb-0ac2-44f1-9516-7370a5fdbb8e",
+  "ts_utc": "2025-11-02T13:50:51.321303Z",
+  "app": "fr",
+  "alert_type": "person_detection",
+  "anomaly_id": "test_school_watchlist",
+  "camera_id": "schools-watchlist-1-Gary",
+  "polygons": {
+    "main_area": {
+      "points": [
+        [
+          0.1,
+          0.1
+        ],
+        [
+          0.9,
+          0.1
+        ],
+        [
+          0.9,
+          0.9
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "cell_id": null
+    }
+  },
+  "priority": "Medium",
+  "desc": "Person detection: 1 person in full frame",
+  "detection_summary": {
+    "total_persons": 1,
+    "known_persons": 0,
+    "unknown_persons": 1,
+    "active_zones": [],
+    "zone_count": 0
+  },
+  "subjects": [
+    {
+      "type": "person",
+      "face_id": "unknown",
+      "name": "Unknown",
+      "type_detail": "Unknown",
+      "confidence": 0.0,
+      "bbox_xyxy": [
+        3441.0,
+        1186.0,
+        3837.0,
+        2147.0
+      ],
+      "track_id": 41,
+      "total_duration_s": 0.0,
+      "polygon_durations": {},
+      "active_polygons": [],
+      "primary_polygon": null,
+      "movement_pattern": "stationary"
+    }
+  ],
+  "paths": {
+    "composite_frame_path": "data/frames/fr-batch/schools-watchlist-1-Gary/batch_1persons_20251102_135051_293.jpg",
+    "composite_clip_path": ""
+  },
+  "context": {
+    "batch_context": "single_person_detection_1_subject",
+    "zone_coverage": [],
+    "detection_density": 1.0,
+    "anomaly_context": {
+      "camera_id": "schools-watchlist-1-Gary",
+      "anomaly_id": "test_school_watchlist",
+      "polygons": {
+        "main_area": {
+          "points": [
+            [
+              0.1,
+              0.1
+            ],
+            [
+              0.9,
+              0.1
+            ],
+            [
+              0.9,
+              0.9
+            ],
+            [
+              0.1,
+              0.9
+            ]
+          ],
+          "cell_id": null
+        }
+      }
+    }
+  }
+}

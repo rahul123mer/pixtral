@@ -1,0 +1,16 @@
+{
+  "event_id": "azure_test_lpr_001", 
+  "ts_utc": "2025-11-02T14:21:16.534Z",
+  "cam_id": "b1e94524-9016-45e7-b1e2-e6409ff94cdd",
+  "source": "rtsp",
+  "plate": {
+    "serial": null,
+    "raw_text": null,
+    "stop_words": [],
+    "status": "ocr_failed"
+  },
+  "paths": {
+    "frame_path": "b1e94524-9016-45e7-b1e2-e6409ff94cdd/2025-09-21T14_21_16_534Z.jpg",
+    "clip_path": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "event_id": "azure_test_fr_001",
+  "ts_utc": "2025-11-02T19:43:19.654461Z",
+  "app": "fr",
+  "camera_id": "8dcc979e-9663-44e6-9f8c-4e4a1db0bc39",
+  "priority": "Medium",
+  "desc": "Azure test - Jeff Huges (Inmate)",
+  "subject": {
+    "type": "person",
+    "face_id": "1ca2980a-9e56-4343-acb5-6150407ee5e9",
+    "name": "Jeff Huges",
+    "type_detail": "Inmate",
+    "confidence": 0.85,
+    "track_id": 3
+  },
+  "paths": {
+    "frame_path": "data/frames/fr/8dcc979e-9663-44e6-9f8c-4e4a1db0bc39/track_3_20250929_154319_652.jpg",
+    "clip_path": ""
+  }
+}

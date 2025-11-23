@@ -1,0 +1,92 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              PIXTRAL SURVEILLANCE API - QUICK START GUIDE                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🌐 API IS RUNNING ON:  http://localhost:5002
+═══════════════════════════════════════════════════════════════════════════════
+
+
+📚 ACCESS SWAGGER UI:
+═══════════════════════════════════════════════════════════════════════════════
+
+  http://localhost:5002/doc
+  http://localhost:5002/docs
+  http://localhost:5002/swagger
+
+  All three work! Open any in your browser! 🚀
+
+
+✅ YOUR PAYLOAD FORMAT (TESTED & WORKING):
+═══════════════════════════════════════════════════════════════════════════════
+
+{
+  "session_id": "b2087453-7b6d-4c42-b99e-9a5f51413c33",
+  "inputs": {
+    "text": "person parking",
+    "image": null,
+    "audio": null,
+    "audio_transcription": null,
+    "image_path": null
+  },
+  "variables": {
+    "Object": null,
+    "Face": null,
+    "Date": null,
+    "Time": null
+  },
+  "Vertical": "School",
+  "summary_message": "Processing now..."
+}
+
+
+📊 TEST RESULTS:
+═══════════════════════════════════════════════════════════════════════════════
+
+Query 1: ✅ 5 results found (57.52% confidence)
+Query 2: ✅ 5 results filtered from database (54.64% confidence)
+
+
+🧪 HOW TO TEST:
+═══════════════════════════════════════════════════════════════════════════════
+
+Option 1: Swagger UI (Interactive)
+  → Open http://localhost:5002/doc
+  → Click on POST /agent/search
+  → Click "Try it out"
+  → Paste your payload
+  → Click "Execute"
+
+Option 2: CURL
+  curl -X POST http://localhost:5002/agent/search \
+    -H "Content-Type: application/json" \
+    -d '{"session_id":"test","inputs":{"text":"person parking"}}'
+
+Option 3: Python
+  cd /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance
+  source /home/tj-admin/pixtral-env/bin/activate
+  python test_api_examples.py
+
+
+📞 ENDPOINTS:
+═══════════════════════════════════════════════════════════════════════════════
+
+GET  /health           → Health check
+POST /agent/search     → Session-based search
+GET  /doc              → Swagger UI
+
+
+✅ FEATURES:
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Query 1: Searches entire database → Stores results
+✅ Query 2: Filters from stored results in DATABASE
+✅ Confidence threshold: 50%
+✅ Session-based filtering
+✅ Client combines text for Query 2
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            QUICK START - END
+═══════════════════════════════════════════════════════════════════════════════
+

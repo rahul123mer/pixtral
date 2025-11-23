@@ -1,0 +1,30 @@
+{
+  "Rule_id": "76e597fb-5725-4626-a283-23e5b73aa136",
+  "Anomaly_id": "azure_test_weapon_001",
+  "Camera_id": "b1e94524-9016-45e7-b1e2-e6409ff94cdd",
+  "Timestamp": "2025/11/02 18:30:38",
+  "Object_Details": [
+    {
+      "Color": "null",
+      "Name": "knife",
+      "Quantity": "1",
+      "type": "weapon"
+    }
+  ],
+  "subjects": [
+    {
+      "Track_id": "azure_test_knife_001",
+      "Face_id": "null",
+      "Name": "null"
+    }
+  ],
+  "Event_name": "Knife Detection Azure Test",
+  "Priority": "High",
+  "Event_Description": "Azure upload test for knife detection",
+  "Media_Details": [
+    {
+      "Media_type": "jpg",
+      "Media_url": "/tmp/knife_test.jpg"
+    }
+  ]
+}

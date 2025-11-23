@@ -1,0 +1,258 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  PIXTRAL SURVEILLANCE API - TESTING GUIDE                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📊 YES! STORED RESULTS ARE IN DATABASE
+═══════════════════════════════════════════════════════════════════════════════
+✅ Table: session_results (PostgreSQL database)
+✅ Stores: Initial search results for each session
+✅ Query 2: Filters from this table (NOT re-searching camera_frame_master!)
+
+Current stored results in database: 95 active results
+
+Database Tables:
+  - search_sessions: Session metadata (session_id, query_count, last_query)
+  - session_results: Actual frame results (frame_pkid, caption, similarity_score)
+
+
+🌐 SWAGGER DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 File Location:
+   /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance/api_swagger.html
+
+🌐 How to Access:
+
+   Option 1: Direct Browser
+   ─────────────────────────
+   firefox /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance/api_swagger.html
+
+   Option 2: HTTP Server
+   ─────────────────────────
+   cd /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance
+   python3 -m http.server 8080
+   
+   Then open: http://localhost:8080/api_swagger.html
+
+   Option 3: Remote Access
+   ─────────────────────────
+   http://192.168.101.72:8080/api_swagger.html
+
+
+🧪 TESTING OPTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 1️⃣  CURL (Command Line)                                                  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Health Check:
+─────────────
+curl http://localhost:5001/health | python3 -m json.tool
+
+Query 1 (Search Database):
+───────────────────────────
+curl -X POST http://localhost:5001/agent/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "session_id": "test_001",
+    "inputs": {
+      "text": "person parking"
+    }
+  }' | python3 -m json.tool
+
+Query 2 (Filter Stored Results in Database):
+─────────────────────────────────────────────
+curl -X POST http://localhost:5001/agent/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "session_id": "test_001",
+    "inputs": {
+      "text": "person parking with backpack"
+    }
+  }' | python3 -m json.tool
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 2️⃣  PYTHON TEST SCRIPT                                                   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+cd /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance
+source /home/tj-admin/pixtral-env/bin/activate
+python test_api_examples.py
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 3️⃣  POSTMAN                                                              │
+└──────────────────────────────────────────────────────────────────────────┘
+
+1. Open Postman
+2. Import collection: postman_collection.json
+3. Location: /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance/
+4. Set variable {{session_id}} to your session ID
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 4️⃣  SWAGGER UI (Interactive)                                            │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Open api_swagger.html in browser
+Try out requests directly in the interactive UI
+
+
+📋 EXAMPLE PAYLOADS
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Basic Example                                                            │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Query 1:
+{
+  "session_id": "agent_sam_001",
+  "inputs": {
+    "text": "person parking"
+  }
+}
+
+Query 2 (Client sends COMBINED text):
+{
+  "session_id": "agent_sam_001",
+  "inputs": {
+    "text": "person parking with backpack"
+  }
+}
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ School Scenario (Your Use Case)                                         │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Query 1:
+{
+  "session_id": "school_123",
+  "inputs": {
+    "text": "for school find a boy wearing jacket"
+  }
+}
+
+Query 2 (Client combined: Session1 + Session2):
+{
+  "session_id": "school_123",
+  "inputs": {
+    "text": "for school find a boy wearing jacket blue jacket"
+  }
+}
+
+
+📊 RESPONSE STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+{
+  "session_id": "agent_sam_001",
+  "query_text": "person parking with backpack",
+  "session_metadata": {
+    "search_type": "session_result_filtering",    // ← Filtering from database!
+    "query_count": 2,
+    "total_results": 5,
+    "client_combined": true
+  },
+  "video_search_response": {
+    "results": [
+      {
+        "frame_url": "https://...blob.core.windows.net/.../frame.jpg",
+        "caption": "Surveillance footage showing a person...",
+        "confidence_score": 0.5464,
+        "confidence_percentage": 54.64,              // ← Must be ≥ 50%
+        "filter_query": "person parking with backpack",
+        "camera_id": "Weapon-3",
+        "frame_id": "...",
+        "frame_pkid": 123
+      }
+    ]
+  }
+}
+
+
+✅ HOW IT WORKS
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Query 1 (session_id = "123")                                            │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Client sends:  "person parking"
+
+Server:
+  1. Searches DATABASE (camera_frame_master table)
+  2. Finds 5 matching frames
+  3. STORES results in session_results table (database!)
+  4. Returns 5 results
+
+Database:
+  INSERT INTO session_results (session_id, frame_pkid, caption, ...)
+  VALUES ('123', 456, 'Surveillance footage...', ...)
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Query 2 (same session_id = "123")                                       │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Client sends:  "person parking with backpack" (CLIENT COMBINED!)
+
+Server:
+  1. Retrieves stored results from session_results table
+  2. Calculates similarity for each result
+  3. Filters results where confidence ≥ 50%
+  4. Returns filtered results
+
+Database:
+  SELECT sr.*, cfm.* 
+  FROM session_results sr
+  JOIN camera_frame_master cfm ON sr.frame_pkid = cfm.pkid
+  WHERE sr.session_id = '123' AND sr.is_active = true
+
+
+✅ Key Points:
+──────────────
+✅ NO database re-search on Query 2!
+✅ Filtering happens from session_results table in PostgreSQL!
+✅ Client is responsible for combining text!
+✅ Confidence threshold: 50%
+✅ Results stored in database persist across queries!
+
+
+📌 VERIFIED WORKING
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Query 1: Search type = initial_database_search
+✅ Query 2: Search type = session_result_filtering
+✅ Results filtered from database: session_results table
+✅ Confidence threshold: 50% enforced
+✅ All 5 results meet threshold: 54.64%
+✅ Client combines text: "person parking" + "with backpack"
+
+
+📞 API ENDPOINT
+═══════════════════════════════════════════════════════════════════════════════
+
+Health:    GET  http://localhost:5001/health
+Search:    POST http://localhost:5001/agent/search
+
+Network:   http://192.168.101.72:5001/agent/search
+
+
+📁 FILES CREATED
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ api_swagger.html              - Swagger UI documentation
+✅ test_api_examples.py          - Python test examples
+✅ postman_collection.json       - Postman collection
+✅ API_TESTING_GUIDE.txt         - This file
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              END OF GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+

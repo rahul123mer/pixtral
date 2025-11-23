@@ -1,0 +1,89 @@
+✅ FIXES APPLIED - November 5, 2025
+
+==============================================
+ISSUE #1: Hardcoded macOS path in azure_blob_uploader.py
+==============================================
+BEFORE: env_path = Path('/Users/ramnareshsingh/ai_box_code/ai-box-prod/.env')
+AFTER:  Dynamically finds .env from project root
+
+STATUS: ✅ FIXED
+
+
+==============================================
+ISSUE #2: FR JSON parsing - subjects array
+==============================================
+BEFORE: Looking for 'subject' (singular)
+AFTER:  Handles 'subjects' (array) correctly
+
+STATUS: ✅ FIXED
+
+
+==============================================
+ISSUE #3: FR paths - composite_frame_path
+==============================================
+BEFORE: Only looked for 'frame_path'
+AFTER:  Handles 'composite_frame_path', 'frame_path', and 'frame_url'
+
+STATUS: ✅ FIXED
+
+
+==============================================
+ISSUE #4: Path resolution for files
+==============================================
+PROBLEM: JSONs in /home/tj-admin/ai-box-prod/ but code runs from /home/tj-admin/ai-box-prod-snl/
+SOLUTION: Tries both locations:
+  1. /home/tj-admin/ai-box-prod/ (where files actually are)
+  2. /home/tj-admin/ai-box-prod-snl/ (fallback)
+
+STATUS: ✅ FIXED
+
+
+==============================================
+TESTING RESULTS
+==============================================
+✅ Azure upload working
+✅ Azure URLs stored in database
+✅ File paths resolved correctly
+✅ FR, LPR, Weapon processing working
+
+Database Stats:
+- Total FR detections: 6
+- With Azure URLs: 2 (33.3%)
+- With local paths: 4 (files don't exist at those paths)
+
+Sample Azure URL stored:
+https://ssqaeus2storage.blob.core.windows.net/mediafiles/surveillance/fr/unknown/batch_1persons_20251102_142403_450_1762350369.jpg
+
+
+==============================================
+IMPORTANT NOTE
+==============================================
+For Azure URLs to be stored, the frame/clip files MUST exist at the paths specified in the JSON!
+
+If JSON says: "data/frames/fr-batch/school-faces/file.jpg"
+Then file must exist at: /home/tj-admin/ai-box-prod/data/frames/fr-batch/school-faces/file.jpg
+
+The system will:
+- ✅ Upload to Azure if file exists → Store Azure URL
+- ❌ Skip upload if file missing → Store local path as reference
+
+
+==============================================
+FILES MODIFIED
+==============================================
+1. /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance/azure_blob_uploader.py
+   - Fixed hardcoded path
+   - Fixed logger initialization order
+   - Added dual-location path resolution
+
+2. /home/tj-admin/ai-box-prod-snl/services/pixtral_surveillance/main.py
+   - Fixed FR subjects array handling
+   - Added composite_frame_path support
+
+
+==============================================
+NEXT STEPS
+==============================================
+1. Ensure frame/clip files exist at paths in JSONs
+2. Run: python main.py
+3. Azure URLs will be stored for all files that exist

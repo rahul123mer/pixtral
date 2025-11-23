@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Pixtral Surveillance API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Query 1 - Initial Search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"{{session_id}}\",\n  \"inputs\": {\n    \"text\": \"person parking\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/agent/search",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "agent",
+            "search"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Query 2 - Filter Stored Results",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"{{session_id}}\",\n  \"inputs\": {\n    \"text\": \"person parking with backpack\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/agent/search",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5001",
+          "path": [
+            "agent",
+            "search"
+          ]
+        }
+      }
+    }
+  ]
+}

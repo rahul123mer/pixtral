@@ -1,0 +1,39 @@
+{
+  "camera_id": "CAM02",
+  "frame_id": "frame_2025_10_27_10_32_20_002",
+  "timestamp": "2025-10-27T10:32:20Z",
+  "detection_type": "license_plate_recognition",
+  "detections": [
+    {
+      "plate_number": "ABC123",
+      "full_text": "ABC123",
+      "confidence": 0.95,
+      "status": "matched",
+      "bounding_box": {
+        "x": 320,
+        "y": 450,
+        "width": 150,
+        "height": 45
+      },
+      "frame_path": "/data/frames/CAM02/2025-10-27T10_32_20_002.jpg",
+      "clip_path": "/data/clips/CAM02/2025-10-27T10_32_20_002.mp4",
+      "clip_id": "clip_2025_10_27_10_32_20_002",
+      "vehicle_metadata": {
+        "make": "Toyota",
+        "model": "Camry",
+        "color": "Silver",
+        "year": "2020"
+      },
+      "plate_metadata": {
+        "state": "CA",
+        "country": "USA",
+        "type": "passenger"
+      }
+    }
+  ],
+  "system_metadata": {
+    "processing_version": "v1.8.0",
+    "ocr_model_version": "lpr_ocr_v2.5",
+    "processing_timestamp": "2025-10-27T10:32:21Z"
+  }
+}

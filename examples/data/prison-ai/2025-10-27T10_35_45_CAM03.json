@@ -1,0 +1,42 @@
+{
+  "camera_id": "CAM03",
+  "frame_id": "frame_2025_10_27_10_35_45_003",
+  "timestamp": "2025-10-27T10:35:45Z",
+  "detection_type": "weapon_detection",
+  "detections": [
+    {
+      "weapon_type": "knife",
+      "confidence": 0.87,
+      "threat_level": "high",
+      "bounding_box": {
+        "x": 180,
+        "y": 290,
+        "width": 45,
+        "height": 120
+      },
+      "frame_path": "/data/frames/CAM03/2025-10-27T10_35_45_003.jpg",
+      "clip_path": "/data/clips/CAM03/2025-10-27T10_35_45_003.mp4",
+      "clip_id": "clip_2025_10_27_10_35_45_003",
+      "associated_person": {
+        "person_id": "PERSON_67890",
+        "bounding_box": {
+          "x": 120,
+          "y": 150,
+          "width": 160,
+          "height": 380
+        }
+      }
+    }
+  ],
+  "alert_metadata": {
+    "alert_id": "ALERT_2025_10_27_001",
+    "priority": "critical",
+    "response_required": true,
+    "notification_sent": true
+  },
+  "system_metadata": {
+    "processing_version": "v3.0.1",
+    "weapon_model_version": "weapon_detection_v4.1",
+    "processing_timestamp": "2025-10-27T10:35:46Z"
+  }
+}

@@ -1,0 +1,109 @@
+# Pixtral Surveillance System Configuration (from running container)
+# This file was captured from the seniorliving sidecar container
+
+# Folder paths for different types of AI detection results
+folders:
+  fr: "/home/tj-admin/ai-box-prod/data/alerts/fr"              # Face Recognition JSONs
+  lpr: "/home/tj-admin/prod_code/LPR-CTO/alerts"        # License Plate Recognition JSONs  
+  weapon: "/home/tj-admin/prod_code/prison-ai/surveillance_output/alerts_json"   # Weapon Detection JSONs
+
+# Database configuration
+database:
+  type: "postgresql"                                # Database type: sqlite or postgresql
+
+  # Database selection flag
+  use_remote: true                                  # true = remote database, false = local database
+
+  # Remote Database Configuration (Azure)
+  remote:
+    host: "20.118.64.135"
+    port: 5432
+    user: "schooluser"
+    password: "schoolpass"
+    database: "schooldb"
+
+  # Local Database Configuration
+  local:
+    host: "localhost"
+    port: 5432
+    user: "aibox_user"
+    password: "root"                                    # Set via POSTGRES_PASSWORD env variable
+    database: "surveillance"
+
+# Pixtral AI captioning settings
+pixtral:
+  # VLLM Configuration (for real GPU inference)
+  model_name: "mistralai/Pixtral-12B-2409"         # Pixtral model repository
+  tokenizer_mode: "mistral"                        # Required tokenizer mode
+  max_model_len: 8192                              # Maximum model context length (reduced to fit L40S 46GB)
+  gpu_memory_utilization: 0.80                     # Use 80% of GPU memory (leaves room for KV cache)
+  
+  # Processing Configuration
+  batch_size: 3                                     # Number of frames to caption per batch per camera (reduced for 8192 token limit)
+  max_tokens: 1024                                 # Maximum tokens for generation
+  temperature: 0.0                                 # Sampling temperature (0.0 = deterministic)
+  
+  # System Prompts and Context
+  context_prompt: "Describe what is happening in this surveillance frame. Focus on people, objects, activities, and any security-relevant details."
+  state_file: "pixtral_state.json"                 # File to track captioning progress
+  
+  # Timing and Retry Settings
+  process_interval: 60                             # Process every 60 seconds in continuous mode
+  api_timeout: 300                                 # API timeout in seconds (longer for GPU inference)
+  max_retries: 3                                   # Maximum retry attempts for failed captions
+  retry_delay: 5                                   # Delay between retries in seconds
+
+  # Feature Flags
+  enabled: true                                     # Enable/disable Pixtral captioning
+  use_vllm: true                                   # Use VLLM for real inference (false = mock mode)
+  generate_embeddings: true                        # Generate and store caption embeddings
+
+# Polling configuration for continuous folder monitoring
+polling:
+  interval_seconds: 10                              # How often to scan folders for new files
+  state_file: "state.json"                         # File to track last processed files
+  max_files_per_scan: 100                          # Maximum files to process in one scan
+  file_extensions: [".json"]                       # File extensions to process
+  sort_by_timestamp: true                          # Sort files by timestamp before processing
+
+# Logging configuration
+logging:
+  level: "INFO"                                     # Log level: DEBUG, INFO, WARNING, ERROR
+  file: "surveillance.log"                         # Log file path
+  max_size_mb: 50                                   # Maximum log file size in MB
+  backup_count: 5                                   # Number of backup log files to keep
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Performance and reliability settings
+performance:
+  db_pool_size: 10                                  # SQLAlchemy connection pool size
+  db_max_overflow: 20                               # Maximum connection overflow
+  batch_insert_size: 50                            # Number of records to insert in one batch
+  enable_db_connection_pooling: true               # Enable database connection pooling
+
+# Error handling and monitoring
+error_handling:
+  continue_on_json_error: true                      # Continue processing if a JSON file is malformed
+  continue_on_db_error: false                       # Stop processing if database error occurs
+  max_consecutive_errors: 5                         # Maximum consecutive errors before stopping
+  error_backoff_seconds: 60                        # Backoff time after max errors reached
+
+# Data validation settings
+validation:
+  require_camera_id: true                           # Require Camera_ID in all JSON files
+  require_frame_id: true                            # Require Frame_ID in all JSON files
+  require_timestamp: true                           # Require timestamp in all JSON files
+  max_confidence: 1.0                               # Maximum allowed confidence value
+  min_confidence: 0.0                               # Minimum allowed confidence value
+
+# Optional: Future features
+features:
+  enable_behavior_analysis: false                   # Enable behavior analysis (future)
+  enable_object_detection: false                    # Enable generic object detection (future)
+  enable_real_time_alerts: false                    # Enable real-time alerting (future)
+
+# Development and testing settings
+development:
+  mock_pixtral: false                                # Use mock Pixtral responses for testing
+  create_sample_data: false                         # Create sample data on startup
+  debug_json_parsing: false                         # Enable detailed JSON parsing debug logs
